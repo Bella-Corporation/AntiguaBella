@@ -9,14 +9,11 @@ const Sitemap = () => {
   usePageMeta({
     title: "Site Map — AntiguaBella",
     description:
-      "A complete index of all AntiguaBella pages — stays, experiences, charters, concierge, and more.",
+      "An index of AntiguaBella website pages.",
   });
   const routes = [
     { path: "/", label: t("common_home") },
     { path: "/stays", label: t("nav_stays") },
-    { path: "/experiences", label: t("nav_experiences") },
-    { path: "/charters", label: t("nav_charters") },
-    { path: "/concierge", label: t("nav_concierge") },
     { path: "/request", label: t("common_request") },
     { path: "/support", label: t("common_contact_support") },
     { path: "/blog", label: t("common_blog") },

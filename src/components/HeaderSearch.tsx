@@ -31,7 +31,7 @@ const toSearchItem = (listing: BaseListing): SearchItem => ({
 });
 
 const HeaderSearch = () => {
-  const { all } = useListings();
+  const { villas } = useListings();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"all" | ListingType>("all");
@@ -39,7 +39,7 @@ const HeaderSearch = () => {
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
 
-  const allResults = useMemo(() => all.map(toSearchItem), [all]);
+  const allResults = useMemo(() => villas.map(toSearchItem), [villas]);
 
   useEffect(() => {
     if (open) {
@@ -123,8 +123,8 @@ const HeaderSearch = () => {
                     ref={inputRef}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    aria-label="Search stays, experiences, and charters"
-                    placeholder="Search stays, experiences, and charters..."
+                    aria-label="Search villas"
+                    placeholder="Search villas..."
                     className="flex-1 bg-transparent text-sm font-light text-foreground/90 placeholder:text-foreground/25 outline-none"
                   />
                   <button
@@ -138,7 +138,7 @@ const HeaderSearch = () => {
 
                 {/* Filter pills */}
                 <div className="mt-3 flex gap-2 px-1">
-                  {(["all", "villa", "experience", "charter"] as const).map((f) => (
+                  {(["all", "villa"] as const).map((f) => (
                     <button
                       key={f}
                       type="button"

@@ -201,8 +201,7 @@ const RequestConfirmed = () => {
                   Thank You for <span className="italic">Reaching Out</span>
                 </h1>
                 <p className="font-sans text-sm text-muted-foreground/60 leading-relaxed max-w-md mx-auto">
-                  We've received your inquiry and will personally follow up within 24 hours
-                  to confirm availability and finalize your stay.
+                  We've received your inquiry. Availability is not confirmed until you hear from us.
                 </p>
               </>
             )}
@@ -256,9 +255,8 @@ const RequestConfirmed = () => {
                   </p>
                 ) : (
                   <p className="font-sans text-sm text-foreground/70 leading-relaxed">
-                    Victor and the AntiguaBella team review every inquiry personally.
-                    You'll hear from us within 24 hours with confirmed availability,
-                    a tailored rate, and next steps to secure your stay.
+                    The AntiguaBella team will contact you about availability and next
+                    steps. Your stay is not reserved yet.
                   </p>
                 )}
               </div>

@@ -17,9 +17,9 @@ const IslandSection = () => {
           </h2>
           <div className="luxury-divider mx-0 mb-5 md:mb-7" />
           <p className="luxury-body mb-5 text-muted-foreground">
-            Harbors, open water, and green hills are the setting for a stay in Antigua.
-            The residences sit in that landscape. Time on the water, in town, or along
-            the shore is arranged through the same personal inquiry.
+            The villas are in Jennings New Extension, just outside Jolly Harbour. Mosquito
+            Cove Beach, also called Royal Cove, is about a ten-minute walk away. Hermitage
+            Beach is another nearby beach.
           </p>
         </div>
 

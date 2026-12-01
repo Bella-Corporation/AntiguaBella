@@ -83,7 +83,7 @@ const Bag = () => {
           </h1>
           <div className="luxury-divider mb-4" />
           <p className="text-sm text-muted-foreground/60 font-sans max-w-2xl mx-auto">
-            Select the elements you want included in your request. Your concierge will confirm availability and tailor the details.
+            Your saved selections appear here.
           </p>
           <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/40 font-sans mt-4">
             {selectedItems.length} of {items.length} selected
@@ -99,17 +99,11 @@ const Bag = () => {
             <ShoppingBag className="w-12 h-12 text-muted-foreground/20 mx-auto mb-6" />
             <p className="luxury-heading text-xl text-foreground/50 mb-3">No selections yet</p>
             <p className="text-sm text-muted-foreground/40 font-sans mb-8">
-              Begin with a residence, then layer in experiences and charters—your itinerary will take shape naturally.
+              Browse the two villas to get started.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link to="/stays" className="luxury-btn-outline text-center">
                 Browse Stays
-              </Link>
-              <Link to="/experiences" className="luxury-btn-outline text-center">
-                Browse Experiences
-              </Link>
-              <Link to="/charters" className="luxury-btn-outline text-center">
-                Browse Charters
               </Link>
             </div>
           </motion.div>

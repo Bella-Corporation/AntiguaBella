@@ -17,8 +17,6 @@ import { getBlockedRanges, type BlockedRange, type VillaAvailabilityId } from "@
 import { antiguaBellaFeatured } from "@/data/antiguabellaMedia";
 import { antiguaSoleilCard } from "@/data/antiguasoleilMedia";
 
-const NIGHTLY_RATE = 850;
-
 type VillaId = "AntiguaBella" | "AntiguaSoleil" | "BothVillas";
 
 interface VillaConfig {
@@ -85,7 +83,7 @@ const RequestPage = () => {
   usePageMeta({
     title: "Request Your Stay — AntiguaBella",
     description:
-      "Tell us what you're looking for. Every inquiry is reviewed and fulfilled personally — no automated booking.",
+      "Choose a villa and dates for AntiguaBella, AntiguaSoleil, or both villas.",
     canonicalPath: "/request",
   });
 
@@ -330,13 +328,21 @@ const RequestPage = () => {
                       {villa.label}
                     </p>
                     <p className="text-[9px] uppercase leading-snug tracking-[0.04em] text-muted-foreground/55 sm:text-[10px] sm:tracking-[0.08em]">
-                      {villa.beds} BR · UP TO {villa.maxGuests}
+                      {villa.beds} BR · MAX {villa.maxGuests}
                     </p>
                   </div>
                 </button>
               );
             })}
           </div>
+
+          <p className="mb-6 text-center text-[12px] font-sans leading-relaxed text-muted-foreground">
+            Villa maximum: 8 guests per villa, excluding infants (16 for both, no more than 8 in either).
+            Airbnb booking limits currently differ and may be lower.{" "}
+            {selectedVilla === "BothVillas"
+              ? "When you rent both villas, the pool is private to your party."
+              : "The pool is shared when the villas are rented separately."}
+          </p>
 
           {/* ── Form card ── */}
           <div
@@ -398,25 +404,6 @@ const RequestPage = () => {
                       />
                       <SummaryRow label="Guests" value={guestSummaryLabel()} />
                     </div>
-
-                    <div className="mt-5 pt-4 border-t border-border/20 flex items-end justify-between">
-                      <div>
-                        <p className="luxury-subheading text-primary/60 text-[10px] mb-0.5">
-                          Estimated Total
-                        </p>
-                        <p className="text-[10px] font-sans text-muted-foreground/35">
-                          ${NIGHTLY_RATE.toLocaleString()} / night · {nights}{" "}
-                          {nights === 1 ? "night" : "nights"}
-                        </p>
-                      </div>
-                      <p className="luxury-heading text-2xl text-primary">
-                        ${(NIGHTLY_RATE * nights).toLocaleString()}
-                      </p>
-                    </div>
-
-                    <p className="mt-3 text-[10px] font-sans text-muted-foreground/30 leading-relaxed">
-                      Rates are indicative. Final pricing is confirmed upon inquiry.
-                    </p>
                   </div>
                 </motion.div>
               )}

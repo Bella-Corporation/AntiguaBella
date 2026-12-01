@@ -29,7 +29,7 @@ export function getListingEyebrow(
 }
 
 export function getListingGuestLabel(listing: BaseListing): string {
-  return listing.maxGuests != null ? `Up to ${listing.maxGuests} guests` : "";
+  return listing.maxGuests != null ? `Villa max ${listing.maxGuests} guests` : "";
 }
 
 export function getVillaSizeLabel(listing: BaseListing): string {

@@ -41,7 +41,8 @@ const requireListing = <TType extends ListingType>(
 
 // Mock cart seed used by the current `/bag` page.
 // Kept isolated so list pages, booking UI, and future checkout all share the same “mock world”.
-export const initialCartItems: CartItem[] = (() => {
+// Sample data kept for reference only. It is not shown on the website.
+export const sampleCartItems: CartItem[] = (() => {
   const villaAntiguaBella = requireListing("AntiguaBella", "villa");
   const villaAntiguaSoleil = requireListing("AntiguaSoleil", "villa");
   const charterPrivateCoastline = requireListing("coastline_private_day", "charter");
@@ -117,3 +118,4 @@ export const initialCartItems: CartItem[] = (() => {
   ];
 })();
 
+export const initialCartItems: CartItem[] = [];

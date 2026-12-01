@@ -88,15 +88,15 @@ const translations = {
     account_settings_intro:
       "Language is saved locally for now and can be connected to your account later.",
     stays_eyebrow: "Accommodations",
-    stays_title_main: "Your Private",
-    stays_title_accent: "Sanctuary",
+    stays_title_main: "Our",
+    stays_title_accent: "Villas",
     stays_copy:
-      "Private villas and suites for place-led stays with privacy, calm pacing, and a strong sense of Antigua.",
+      "Two neighboring three-bedroom villas in Jennings New Extension, just outside Jolly Harbour, Antigua.",
     stays_no_match: "No stays match these filters. Try a different combination.",
     stays_ready_main: "Ready to",
     stays_ready_accent: "Escape?",
     stays_ready_copy:
-      "Share your request and our concierge team will review the right stay, timing, and next steps with you personally.",
+      "Send us a request about either villa, or both.",
     experiences_eyebrow: "Experiences",
     experiences_title_main: "Beyond the",
     experiences_title_accent: "Expected",
@@ -207,13 +207,13 @@ const translations = {
     request_charter_not_found_copy:
       "The link you followed may be outdated. Please choose a charter from the list.",
     support_intro:
-      "For questions about stays, experiences, charters, or an existing inquiry, the AntiguaBella team is here to help. Submit a request and our concierge will follow up personally.",
+      "For questions about the villas or an existing inquiry, contact the AntiguaBella team.",
     privacy_intro:
       "This privacy notice explains how AntiguaBella handles inquiry details shared through public routes. Requests are reviewed manually, and information is used to coordinate concierge follow-up.",
     terms_intro:
       "These terms describe how AntiguaBella public routes and concierge inquiries are provided in v0.0.1. Submitting an inquiry does not create a booking, inventory hold, or payment obligation.",
     blog_intro:
-      "Editorial notes from AntiguaBella on stays, experiences, charters, and island planning.",
+      "Notes from AntiguaBella about the villas and Antigua.",
   },
   es: {
     common_back: "Atrás",
@@ -302,15 +302,15 @@ const translations = {
     account_settings_intro:
       "El idioma se guarda localmente por ahora y puede conectarse a su cuenta más adelante.",
     stays_eyebrow: "Alojamientos",
-    stays_title_main: "Su refugio",
-    stays_title_accent: "privado",
+    stays_title_main: "Nuestras",
+    stays_title_accent: "villas",
     stays_copy:
-      "Villas y suites privadas para estancias centradas en el lugar, la privacidad y un ritmo sereno en Antigua.",
+      "Dos villas vecinas de tres dormitorios en Jennings New Extension, justo fuera de Jolly Harbour, Antigua.",
     stays_no_match: "Ninguna estancia coincide con esos filtros. Pruebe otra combinación.",
     stays_ready_main: "¿Listo para",
     stays_ready_accent: "escapar?",
     stays_ready_copy:
-      "Comparta su solicitud y nuestro equipo de concierge revisará con usted personalmente la estancia adecuada, el momento ideal y los siguientes pasos.",
+      "Envíenos una solicitud sobre una de las villas o ambas.",
     experiences_eyebrow: "Experiencias",
     experiences_title_main: "Más allá de lo",
     experiences_title_accent: "esperado",
@@ -421,13 +421,13 @@ const translations = {
     request_charter_not_found_copy:
       "El enlace que siguió puede estar desactualizado. Por favor, elija un charter de la lista.",
     support_intro:
-      "Para preguntas sobre estancias, experiencias, charters o una consulta existente, el equipo de AntiguaBella está aquí para ayudarle. Envíe una solicitud y nuestro concierge le dará seguimiento personalmente.",
+      "Para preguntas sobre las villas o una consulta existente, contacte al equipo de AntiguaBella.",
     privacy_intro:
       "Este aviso de privacidad explica cómo AntiguaBella gestiona los datos de consulta compartidos a través de las rutas públicas. Las solicitudes se revisan manualmente y la información se utiliza para coordinar el seguimiento del concierge.",
     terms_intro:
       "Estos términos describen cómo se ofrecen las rutas públicas y las consultas de concierge de AntiguaBella en v0.0.1. Enviar una consulta no crea una reserva, bloqueo de inventario ni obligación de pago.",
     blog_intro:
-      "Notas editoriales de AntiguaBella sobre estancias, experiencias, charters y planificación en la isla.",
+      "Notas de AntiguaBella sobre las villas y Antigua.",
   },
   fr: {
     common_back: "Retour",
@@ -516,15 +516,15 @@ const translations = {
     account_settings_intro:
       "La langue est enregistrée localement pour le moment et pourra être liée à votre compte plus tard.",
     stays_eyebrow: "Hébergements",
-    stays_title_main: "Votre refuge",
-    stays_title_accent: "privé",
+    stays_title_main: "Nos",
+    stays_title_accent: "villas",
     stays_copy:
-      "Des villas et suites privées pour des séjours ancrés dans le lieu, l’intimité et un rythme paisible à Antigua.",
+      "Deux villas voisines de trois chambres à Jennings New Extension, juste à l’extérieur de Jolly Harbour, à Antigua.",
     stays_no_match: "Aucun séjour ne correspond à ces filtres. Essayez une autre combinaison.",
     stays_ready_main: "Prêt à",
     stays_ready_accent: "vous évader ?",
     stays_ready_copy:
-      "Partagez votre demande et notre équipe concierge examinera avec vous le bon séjour, le bon moment et les prochaines étapes.",
+      "Envoyez-nous une demande pour l’une des villas ou les deux.",
     experiences_eyebrow: "Expériences",
     experiences_title_main: "Au-delà de",
     experiences_title_accent: "l’attendu",
@@ -635,13 +635,13 @@ const translations = {
     request_charter_not_found_copy:
       "Le lien que vous avez suivi est peut-être obsolète. Veuillez choisir un charter dans la liste.",
     support_intro:
-      "Pour toute question sur les séjours, expériences, charters ou une demande existante, l’équipe AntiguaBella est là pour vous aider. Envoyez une demande et notre concierge vous répondra personnellement.",
+      "Pour toute question sur les villas ou une demande en cours, contactez l’équipe AntiguaBella.",
     privacy_intro:
       "Cet avis de confidentialité explique comment AntiguaBella traite les informations de demande partagées via les routes publiques. Les demandes sont examinées manuellement et ces informations servent à organiser le suivi concierge.",
     terms_intro:
       "Ces conditions décrivent comment les routes publiques et les demandes concierge d’AntiguaBella sont proposées en v0.0.1. L’envoi d’une demande ne crée ni réservation, ni blocage d’inventaire, ni obligation de paiement.",
     blog_intro:
-      "Notes éditoriales d’AntiguaBella sur les séjours, expériences, charters et la planification sur l’île.",
+      "Les notes d’AntiguaBella sur les villas et Antigua.",
   },
 } as const;
 

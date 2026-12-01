@@ -100,18 +100,18 @@ export const antiguaBellaGallery: PropertyPhoto[] = [
   ),
   photo(
     "bella-canopy-bedroom",
-    "Canopy bedroom at AntiguaBella opening onto a terrace",
-    "Canopy bedroom opening onto a terrace",
+    "Bedroom at AntiguaBella opening onto a terrace",
+    "Bedroom opening onto a terrace",
   ),
   photo(
     "bella-canopy-window",
-    "Canopy bedroom at AntiguaBella with a window toward the pool",
-    "Canopy bedroom with a window toward the pool",
+    "Bedroom at AntiguaBella with a window toward the pool",
+    "Bedroom with a window toward the pool",
   ),
   photo(
     "bella-yellow-bedroom",
-    "Bedroom at AntiguaBella with a draped four-poster bed",
-    "Bedroom with a draped four-poster",
+    "Bedroom at AntiguaBella",
+    "Bedroom",
   ),
   photo(
     "bella-yellow-corner",

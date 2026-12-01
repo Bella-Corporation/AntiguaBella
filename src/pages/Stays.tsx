@@ -5,15 +5,12 @@ import { motion } from "framer-motion";
 import useScrollReveal from "@/hooks/useScrollReveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useListings } from "@/hooks/useListings";
-import { useCurrency } from "@/contexts/CurrencyContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { convertCurrencyAmount, formatCurrencyAmount } from "@/lib/currency";
 import ResortFooter from "@/components/ResortFooter";
 import {
   getListingGuestLabel,
   getListingHighlights,
   getListingImage,
-  getListingPriceLabel,
   getListingTagline,
   getVillaSizeLabel,
 } from "@/lib/listingPresentation";
@@ -26,16 +23,16 @@ import { antiguaSoleilGallery } from "@/data/antiguasoleilMedia";
 
 const highlights = [
   {
-    title: "Private Villas & Suites",
-    body: "Each residence is positioned for privacy, calm pacing, and a strong sense of place.",
+    title: "Two Neighboring Villas",
+    body: "Each can be booked on its own. Together they offer six bedrooms and four bathrooms.",
   },
   {
-    title: "Design-Led Residences",
-    body: "Caribbean vernacular and contemporary minimalism are combined to frame the island landscape.",
+    title: "Single-Story Living",
+    body: "Each villa has three bedrooms, two bathrooms, one kitchen and one living room.",
   },
   {
-    title: "Dedicated Villa Service",
-    body: "Requests are reviewed manually and every stay is followed up directly with clear next steps.",
+    title: "Shared Outdoor Spaces",
+    body: "Pool, patio, gazebo, swinging chair and seasonal fruit garden. The pool is private to your party when you rent both villas.",
   },
 ];
 
@@ -53,22 +50,12 @@ const Stays = () => {
   usePageMeta({
     title: "Private Stays — AntiguaBella",
     description:
-      "Browse Antigua's finest private villas and residences. Each stay is matched to your requirements and arranged by personal inquiry.",
+      "AntiguaBella and AntiguaSoleil: two neighboring three-bedroom villas just outside Jolly Harbour, Antigua.",
     canonicalPath: "/stays",
   });
   const { villas } = useListings();
-  const { currency } = useCurrency();
   const { t } = useLanguage();
   const [guestsFilter, setGuestsFilter] = useState("any");
-  const [priceFilter, setPriceFilter] = useState("any");
-
-  const priceThresholds = useMemo(
-    () => ({
-      lower: convertCurrencyAmount(2000, "USD", currency),
-      upper: convertCurrencyAmount(4000, "USD", currency),
-    }),
-    [currency]
-  );
 
   const filteredVillas = useMemo(() => {
     return villas.filter((v) => {
@@ -76,15 +63,9 @@ const Stays = () => {
         const minGuests = parseInt(guestsFilter, 10);
         if (v.maxGuests == null || v.maxGuests < minGuests) return false;
       }
-      if (priceFilter !== "any") {
-        const p = convertCurrencyAmount(v.price, v.currency, currency);
-        if (priceFilter === "under2k" && p >= priceThresholds.lower) return false;
-        if (priceFilter === "2k-4k" && (p < priceThresholds.lower || p > priceThresholds.upper)) return false;
-        if (priceFilter === "4k+" && p > 0 && p <= priceThresholds.upper) return false;
-      }
       return true;
     });
-  }, [villas, guestsFilter, priceFilter, currency, priceThresholds]);
+  }, [villas, guestsFilter]);
 
   const galleryImages = [
     ...["bella-living", "bella-canopy-bedroom", "bella-yellow-bedroom", "bella-kitchen"].map((id) => {
@@ -224,22 +205,10 @@ const Stays = () => {
               <option value="6">{t("common_guest_count", { count: 6 })}</option>
               <option value="8">8+ {t("common_guest_plural")}</option>
             </select>
-            <select
-              value={priceFilter}
-              onChange={(e) => setPriceFilter(e.target.value)}
-              className="luxury-body w-full rounded-lg border border-border/40 bg-background/50 px-3 py-2.5 text-[13px] text-foreground/80 focus:border-primary/40 focus:outline-none sm:w-auto sm:px-4"
-            >
-              <option value="any">{t("common_any")}</option>
-              <option value="under2k">{t("common_under_amount", { amount: formatCurrencyAmount(priceThresholds.lower, currency) })}</option>
-              <option value="2k-4k">
-                {t("common_range_amount", {
-                  lower: formatCurrencyAmount(priceThresholds.lower, currency),
-                  upper: formatCurrencyAmount(priceThresholds.upper, currency),
-                })}
-              </option>
-              <option value="4k+">{t("common_amount_plus", { amount: formatCurrencyAmount(priceThresholds.upper, currency) })}</option>
-            </select>
           </div>
+          <p className="luxury-body mb-8 text-[13px] text-muted-foreground">
+            Guest numbers are villa maximums, excluding infants: 8 per villa, or 16 for both with no more than 8 in either. Airbnb booking limits currently differ and may be lower. The pool is shared when the villas are rented separately and private to your party when you rent both.
+          </p>
           <div className="space-y-12 md:space-y-24 lg:space-y-32">
             {filteredVillas.length === 0 ? (
               <p className="luxury-body text-muted-foreground/70 text-center py-12">
@@ -250,7 +219,6 @@ const Stays = () => {
               const isEven = i % 2 === 0;
               const sizeText = getVillaSizeLabel(villa);
               const guestsText = getListingGuestLabel(villa);
-              const priceText = getListingPriceLabel(villa, "night", currency);
 
               return (
                 <motion.div
@@ -310,10 +278,6 @@ const Stays = () => {
                       <span className="text-foreground/15">|</span>
                       <span className="luxury-subheading text-[10px] text-foreground/40">
                         {guestsText}
-                      </span>
-                      <span className="text-foreground/15">|</span>
-                      <span className="luxury-subheading text-[10px] text-primary/80">
-                        {priceText}
                       </span>
                     </div>
 
@@ -405,7 +369,7 @@ const Stays = () => {
               {t("stays_ready_copy")}
             </p>
             <Link to="/request" className="luxury-btn-outline">
-              {t("common_request_with_concierge")}
+              {t("common_request_stay")}
             </Link>
           </motion.div>
         </div>

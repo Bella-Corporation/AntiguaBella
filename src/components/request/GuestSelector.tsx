@@ -170,7 +170,7 @@ export default function GuestSelector({
             }}
           />
           <p className="text-[10px] font-sans text-muted-foreground/35 pt-3 pb-1">
-            This villa accommodates up to {maxOccupants} guests. Infants don't count toward the limit.
+            Maximum for this selection: {maxOccupants} guests. Infants don't count toward the limit.
           </p>
         </div>
       )}

@@ -9,7 +9,7 @@ const Support = () => {
   usePageMeta({
     title: "Support & Assistance — AntiguaBella",
     description:
-      "Need help with your inquiry or arrangement? Reach the AntiguaBella team directly — every request is handled personally.",
+      "Questions about the AntiguaBella and AntiguaSoleil villas or an existing inquiry.",
   });
 
   return <div className="min-h-screen bg-background text-foreground">

@@ -10,7 +10,7 @@ const NotFound = () => {
   usePageMeta({
     title: "Page Not Found — AntiguaBella",
     description:
-      "The page you're looking for doesn't exist. Return to AntiguaBella to browse private stays, experiences, and charters in Antigua.",
+      "The page you're looking for doesn't exist. Return to AntiguaBella to browse the villas.",
   });
 
   useEffect(() => {

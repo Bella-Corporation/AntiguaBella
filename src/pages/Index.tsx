@@ -15,9 +15,9 @@ import ResortFooter from "@/components/ResortFooter";
 const Index = () => {
   useScrollReveal();
   usePageMeta({
-    title: "AntiguaBella — The Caribbean, Curated",
+    title: "AntiguaBella & AntiguaSoleil — Two villas in Antigua",
     description:
-      "Discover AntiguaBella and AntiguaSoleil — two of Antigua's finest private villas. Inquiry-led — every stay arranged personally.",
+      "Two neighboring vacation villas in Jennings New Extension, just outside Jolly Harbour, Antigua.",
     canonicalPath: "/",
   });
 

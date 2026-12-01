@@ -9,7 +9,7 @@ const Blog = () => {
   usePageMeta({
     title: "Blog & Insights — AntiguaBella",
     description:
-      "Stories, guides, and island insights from the AntiguaBella team — Antigua travel, private stays, and curated experiences.",
+      "Notes from AntiguaBella about the villas and Antigua.",
   });
 
   return <div className="min-h-screen bg-background text-foreground">

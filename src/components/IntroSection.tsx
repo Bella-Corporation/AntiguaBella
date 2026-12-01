@@ -7,26 +7,30 @@ const IntroSection = () => {
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-8 md:gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p data-reveal="slide-up" data-reveal-delay="120" className="luxury-subheading text-primary/60 mb-4">The Platform</p>
+            <p data-reveal="slide-up" data-reveal-delay="120" className="luxury-subheading text-primary/60 mb-4">The Villas</p>
             <h2 data-reveal="slide-up" data-reveal-delay="220" className="luxury-heading mb-5 text-[clamp(1.85rem,7vw,2.15rem)] leading-[1.15] text-foreground md:mb-7 md:text-4xl lg:text-[2.75rem] lg:leading-[1.18]">
-              Access Without
+              Two Neighboring
               <br />
-              <span className="italic">Compromise</span>
+              <span className="italic">Villas</span>
             </h2>
             <div data-reveal="fade" data-reveal-delay="340" className="luxury-divider mx-0 mb-5 md:mb-7" />
             <div data-reveal="slide-up" data-reveal-delay="420">
               <p className="luxury-body text-muted-foreground mb-5">
-                AntiguaBella is a luxury villa rental brand in Antigua. Two
-                exceptional residences — AntiguaBella and AntiguaSoleil — are
-                available exclusively by personal inquiry. No booking engines,
-                no automated confirmations.
+                AntiguaBella and AntiguaSoleil are neighboring vacation villas
+                in Jennings New Extension, just outside Jolly Harbour (not
+                within it), Antigua and Barbuda. Each can be booked on its own.
+                Together they offer six bedrooms and four bathrooms.
               </p>
               <p className="luxury-body text-muted-foreground/60 mb-5 text-[14px] leading-[1.8]">
-                Submit your requirements and we review, confirm availability,
-                and coordinate every detail with you directly.
+                Each single-story villa has three bedrooms, two bathrooms, one
+                kitchen and one living room. The property is fully fenced and
+                secluded, with ocean views from patios and bedrooms.
               </p>
-              <p className="luxury-body text-muted-foreground/40 text-[13px]">
-                No noise. No compromise. Just the island, at its finest.
+              <p className="luxury-body text-muted-foreground/60 text-[14px] leading-[1.8]">
+                Shared by both villas: a swimming pool for villa guests only (3
+                feet to 6 feet deep), a backyard patio and entertaining area, a
+                gazebo, a swinging chair at the front and a fruit garden (fruit
+                is seasonal).
               </p>
             </div>
           </div>

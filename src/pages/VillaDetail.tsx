@@ -5,10 +5,8 @@ import { ArrowLeft } from "lucide-react";
 
 import useScrollReveal from "@/hooks/useScrollReveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useCurrency } from "@/contexts/CurrencyContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getVillaByRouteParam } from "@/lib/listings";
-import { getListingPriceLabel } from "@/lib/listingPresentation";
 import {
   createRequestPath,
   createRequestSelectionContextFromListing,
@@ -33,7 +31,7 @@ import {
 const listingImage = (l: BaseListing) => l.featuredImage ?? l.images[0];
 
 const villaGuestsLabel = (l: BaseListing) =>
-  l.maxGuests != null ? `Up to ${l.maxGuests} guests` : "";
+  l.maxGuests != null ? `Villa max ${l.maxGuests} guests` : "";
 
 const villaSizeLabel = (l: BaseListing) => {
   if (l.bedrooms != null) return `${l.bedrooms} Bedroom${l.bedrooms === 1 ? "" : "s"}`;
@@ -44,7 +42,6 @@ const villaTagline = (l: BaseListing) => l.subtitle ?? l.shortDescription ?? "";
 
 const VillaDetail = () => {
   useScrollReveal();
-  const { currency } = useCurrency();
   const { t } = useLanguage();
 
   const { villaId } = useParams();
@@ -59,8 +56,8 @@ const VillaDetail = () => {
       ? `${villa.title} — Private Villa · AntiguaBella`
       : "Villa Not Found — AntiguaBella",
     description: villa
-      ? (villa.shortDescription ?? villa.subtitle ?? "A private villa in Antigua, arranged by personal inquiry.")
-      : "This villa is not available. Browse all private stays in Antigua on AntiguaBella.",
+      ? (villa.shortDescription ?? villa.subtitle ?? "A vacation villa near Jolly Harbour, Antigua.")
+      : "This villa is not available. Browse the AntiguaBella and AntiguaSoleil villas.",
     canonicalPath: villa ? `/stays/${villa.slug}` : undefined,
   });
 
@@ -176,10 +173,6 @@ const VillaDetail = () => {
               className="hidden lg:block lg:justify-self-end"
             >
               <div className="rounded-2xl border border-border/40 bg-background/40 backdrop-blur-md p-6">
-                <p className="luxury-subheading text-primary/60 mb-2">{t("common_nightly")}</p>
-                <div className="luxury-heading text-3xl text-primary mb-3">
-                  {getListingPriceLabel(villa, "night", currency)}
-                </div>
                 <div className="flex flex-wrap gap-3">
                   <span className="text-sm text-foreground/70">{villaGuestsLabel(villa)}</span>
                   <span className="text-foreground/20">|</span>
@@ -257,9 +250,6 @@ const VillaDetail = () => {
                     {getDetailTrustCopy("stay")}
                   </p>
                 </div>
-                <Link to="/concierge" className="luxury-btn-outline block text-center">
-                  {t("common_speak_to_concierge")}
-                </Link>
               </div>
 
               <div className="my-6 h-px w-full" style={{ background: "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.25), transparent)" }} />

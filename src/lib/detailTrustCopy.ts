@@ -2,7 +2,7 @@ export type DetailTrustCopyCategory = "stay" | "experience" | "charter";
 
 const DETAIL_TRUST_COPY = {
   default: "Inquiry only. AntiguaBella will review and follow up.",
-  stay: "Inquiry only. Availability is confirmed after review.",
+  stay: "Sending a request does not by itself confirm a stay.",
   experienceOrCharter:
     "Inquiry only. Availability and pricing are confirmed after review where relevant.",
 } as const;

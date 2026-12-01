@@ -2,10 +2,10 @@
 import { Award, KeyRound, Globe, Star } from "lucide-react";
 
 const accolades = [
-  { name: "Private Selection", detail: "Two exceptional villas, curated for discerning travelers", icon: Award },
-  { name: "Inquiry-Led Model", detail: "Manual review before availability is confirmed", icon: KeyRound },
-  { name: "Personal Coordination", detail: "Every stay is arranged and followed up directly", icon: Globe },
-  { name: "Calm Route Clarity", detail: "Public surfaces prioritize accurate intent", icon: Star },
+  { name: "Two Villas", detail: "Book one villa, or both together", icon: Award },
+  { name: "Six Bedrooms", detail: "Three bedrooms and two bathrooms in each villa", icon: KeyRound },
+  { name: "Swimming Pool", detail: "Shared, or private to your party when you rent both villas", icon: Globe },
+  { name: "Beach Nearby", detail: "About a ten-minute walk to Mosquito Cove Beach", icon: Star },
 ];
 
 const AwardsSection = () => {
@@ -13,9 +13,9 @@ const AwardsSection = () => {
     <section className="section-padding bg-card border-t border-border/10">
       <div data-reveal="slide-up" className="mx-auto max-w-7xl">
         <div className="mb-8 text-center md:mb-12">
-          <p data-reveal="slide-up" data-reveal-delay="120" className="luxury-subheading text-primary/60 mb-6">Principles</p>
+          <p data-reveal="slide-up" data-reveal-delay="120" className="luxury-subheading text-primary/60 mb-6">The Property</p>
           <h2 data-reveal="slide-up" data-reveal-delay="220" className="luxury-heading text-[clamp(1.55rem,6.5vw,1.85rem)] leading-[1.2] text-foreground md:text-[2.2rem] lg:text-[2.5rem]">
-            What Guides <span className="italic">AntiguaBella</span>
+            At a <span className="italic">Glance</span>
           </h2>
         </div>
 
@@ -37,12 +37,6 @@ const AwardsSection = () => {
 
         <div data-reveal="fade" data-reveal-delay="700" className="text-center">
           <div className="luxury-divider mb-8 md:mb-14" />
-          <p className="mx-auto mb-6 max-w-xl text-[1.05rem] font-light italic leading-[1.65] text-foreground/50 md:mb-8 md:text-[1.3rem] md:leading-[1.7] lg:text-[1.5rem]" style={{ fontFamily: "'Playfair Display', serif" }}>
-            "Deliberate curation, calm communication, and concierge-led follow-through."
-          </p>
-          <p className="luxury-subheading text-[10px] text-primary/40 mb-8 md:mb-10">
-            — AntiguaBella v0.0.1
-          </p>
           <Link to="/request" className="luxury-btn-bold inline-block">
             Begin Your Inquiry
           </Link>
