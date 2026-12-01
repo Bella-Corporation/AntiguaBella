@@ -209,9 +209,9 @@ const translations = {
     support_intro:
       "For questions about the villas or an existing inquiry, contact the AntiguaBella team.",
     privacy_intro:
-      "This privacy notice explains how AntiguaBella handles inquiry details shared through public routes. Requests are reviewed manually, and information is used to coordinate concierge follow-up.",
+      "This privacy notice explains how AntiguaBella handles inquiry details shared through public routes. Requests are reviewed manually, and information is used to coordinate follow-up.",
     terms_intro:
-      "These terms describe how AntiguaBella public routes and concierge inquiries are provided in v0.0.1. Submitting an inquiry does not create a booking, inventory hold, or payment obligation.",
+      "These terms describe how AntiguaBella public routes and inquiries are provided in v0.0.1. Submitting an inquiry does not create a booking, inventory hold, or payment obligation.",
     blog_intro:
       "Notes from AntiguaBella about the villas and Antigua.",
   },
@@ -423,9 +423,9 @@ const translations = {
     support_intro:
       "Para preguntas sobre las villas o una consulta existente, contacte al equipo de AntiguaBella.",
     privacy_intro:
-      "Este aviso de privacidad explica cómo AntiguaBella gestiona los datos de consulta compartidos a través de las rutas públicas. Las solicitudes se revisan manualmente y la información se utiliza para coordinar el seguimiento del concierge.",
+      "Este aviso de privacidad explica cómo AntiguaBella gestiona los datos de consulta compartidos a través de las rutas públicas. Las solicitudes se revisan manualmente y la información se utiliza para coordinar el seguimiento.",
     terms_intro:
-      "Estos términos describen cómo se ofrecen las rutas públicas y las consultas de concierge de AntiguaBella en v0.0.1. Enviar una consulta no crea una reserva, bloqueo de inventario ni obligación de pago.",
+      "Estos términos describen cómo se ofrecen las rutas públicas y las consultas de AntiguaBella en v0.0.1. Enviar una consulta no crea una reserva, bloqueo de inventario ni obligación de pago.",
     blog_intro:
       "Notas de AntiguaBella sobre las villas y Antigua.",
   },
@@ -637,9 +637,9 @@ const translations = {
     support_intro:
       "Pour toute question sur les villas ou une demande en cours, contactez l’équipe AntiguaBella.",
     privacy_intro:
-      "Cet avis de confidentialité explique comment AntiguaBella traite les informations de demande partagées via les routes publiques. Les demandes sont examinées manuellement et ces informations servent à organiser le suivi concierge.",
+      "Cet avis de confidentialité explique comment AntiguaBella traite les informations de demande partagées via les routes publiques. Les demandes sont examinées manuellement et ces informations servent à organiser le suivi.",
     terms_intro:
-      "Ces conditions décrivent comment les routes publiques et les demandes concierge d’AntiguaBella sont proposées en v0.0.1. L’envoi d’une demande ne crée ni réservation, ni blocage d’inventaire, ni obligation de paiement.",
+      "Ces conditions décrivent comment les routes publiques et les demandes d’AntiguaBella sont proposées en v0.0.1. L’envoi d’une demande ne crée ni réservation, ni blocage d’inventaire, ni obligation de paiement.",
     blog_intro:
       "Les notes d’AntiguaBella sur les villas et Antigua.",
   },
