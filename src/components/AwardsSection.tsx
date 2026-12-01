@@ -2,7 +2,7 @@
 import { Award, KeyRound, Globe, Star } from "lucide-react";
 
 const accolades = [
-  { name: "Two Villas", detail: "Book one villa, or both together", icon: Award },
+  { name: "Two Villas", detail: "Inquire about one villa, or both together", icon: Award },
   { name: "Six Bedrooms", detail: "Three bedrooms and two bathrooms in each villa", icon: KeyRound },
   { name: "Swimming Pool", detail: "Shared, or private to your party when you rent both villas", icon: Globe },
   { name: "Beach Nearby", detail: "About a ten-minute walk to Mosquito Cove Beach", icon: Star },

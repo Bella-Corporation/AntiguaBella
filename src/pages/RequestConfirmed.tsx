@@ -49,8 +49,8 @@ const RequestConfirmed = () => {
   const effective = recoveredState ?? state;
 
   usePageMeta({
-    title: "Booking Confirmed — AntiguaBella",
-    description: "Your villa booking has been confirmed. Your dates are reserved.",
+    title: "Request Received — AntiguaBella",
+    description: "Your request has been received. A member of the AntiguaBella team will follow up.",
     canonicalPath: "/request/confirmed",
   });
 

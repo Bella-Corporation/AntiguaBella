@@ -41,7 +41,7 @@ const Account = () => (
         style={{ background: "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.25), transparent)" }}
       />
       <p className="luxury-body text-muted-foreground/80 text-[15px] leading-[1.75] mb-10">
-        Manage your profile, reservations, and travel plans. Account features are being prepared and will appear here.
+        Account features are being prepared and will appear here. To ask about availability, please send an inquiry.
       </p>
       <div className="space-y-3">
         {accountLinks.map(({ to, label, icon: Icon }) => (

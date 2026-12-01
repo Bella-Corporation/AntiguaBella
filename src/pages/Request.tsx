@@ -81,9 +81,9 @@ const RequestPage = () => {
   const [submitting, setSubmitting] = useState(false);
 
   usePageMeta({
-    title: "Request Your Stay — AntiguaBella",
+    title: "Inquire About Availability — AntiguaBella",
     description:
-      "Choose a villa and dates for AntiguaBella, AntiguaSoleil, or both villas.",
+      "Send an availability inquiry for AntiguaBella, AntiguaSoleil, or both villas. Inquiries are answered personally; nothing is booked or charged online.",
     canonicalPath: "/request",
   });
 
@@ -202,7 +202,7 @@ const RequestPage = () => {
           <div className="mb-8 text-center md:mb-10">
             <p className="luxury-subheading text-primary/60 mb-3">Private Villa Inquiry</p>
             <h1 className="luxury-heading mb-5 text-[clamp(1.85rem,7.5vw,2.25rem)] text-foreground md:text-4xl">
-              Reserve Your <span className="italic">Stay</span>
+              Inquire About <span className="italic">Availability</span>
             </h1>
             <div className="luxury-divider" />
           </div>

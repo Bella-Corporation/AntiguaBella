@@ -35,7 +35,7 @@ const AccountAppointments = () => (
         style={{ background: "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.25), transparent)" }}
       />
       <p className="luxury-body text-muted-foreground/80 text-[15px] leading-[1.75] mb-8">
-        Your confirmed appointments and bookings will appear here.
+        Appointment features are being prepared and will appear here.
       </p>
       <Link to="/account" className="luxury-btn-outline inline-block">
         Back to Account
