@@ -150,71 +150,20 @@ const RequestPage = () => {
   const showSummary = hasValidDates && hasGuests;
   const submitReady = showSummary;
 
-  const handleSubmit = async () => {
-    if (!submitReady || submitting) return;
-
-    // Not logged in — send to auth, return here with form state preserved
-    if (!user) {
-      const params = new URLSearchParams({
-        villa: selectedVilla!,
-        checkIn: format(checkIn!, "yyyy-MM-dd"),
-        checkOut: format(checkOut!, "yyyy-MM-dd"),
-        adults: String(guests.adults),
-        children: String(guests.children),
-        infants: String(guests.infants),
-      });
-      navigate(`/auth?next=${encodeURIComponent(`/request?${params.toString()}`)}`);
-      return;
-    }
-
-    // Logged in — persist to Supabase then redirect to Stripe Checkout
-    setSubmitting(true);
-    let bookingRequestId: string | null = null;
-    try {
-      const { data: inserted, error: insertError } = await supabase
-        .from("booking_requests")
-        .insert({
-          user_id:     user.id,
-          villa_id:    VILLA_ID_MAP[selectedVilla],
-          check_in:    format(checkIn!, "yyyy-MM-dd"),
-          check_out:   format(checkOut!, "yyyy-MM-dd"),
-          guest_count: guests.adults + guests.children,
-          status:      "pending_payment",
-        })
-        .select("id")
-        .single();
-
-      if (insertError || !inserted) throw insertError ?? new Error("No row returned");
-      bookingRequestId = inserted.id;
-
-      const calculatedNights = differenceInDays(checkOut!, checkIn!);
-
-      navigate("/payment", {
-        state: {
-          bookingRequestId,
-          villaLabel:  villaConfig.label,
-          checkIn:     format(checkIn!, "yyyy-MM-dd"),
-          checkOut:    format(checkOut!, "yyyy-MM-dd"),
-          nights:      calculatedNights,
-          guestCount:  guests.adults + guests.children,
-          userId:      user.id,
-          userEmail:   user.email,
-        },
-      });
-    } catch {
-      toast({
-        variant: "destructive",
-        title: "Payment setup failed",
-        description: "Please try again.",
-      });
-      if (bookingRequestId) {
-        await supabase
-          .from("booking_requests")
-          .update({ status: "cancelled" })
-          .eq("id", bookingRequestId);
-      }
-      setSubmitting(false);
-    }
+  // ENG-005 containment: online payment is suspended. Requests become an email inquiry.
+  const handleSubmit = () => {
+    if (!submitReady) return;
+    const lines = [
+      `Villa: ${villaConfig.label}`,
+      `Check-in: ${format(checkIn!, "yyyy-MM-dd")}`,
+      `Check-out: ${format(checkOut!, "yyyy-MM-dd")}`,
+      `Guests: ${guests.adults + guests.children}${guests.infants > 0 ? ` (plus ${guests.infants} infant${guests.infants !== 1 ? "s" : ""})` : ""}`,
+      "",
+      "Name:",
+    ];
+    window.location.href =
+      `mailto:concierge@antiguabella.com?subject=${encodeURIComponent(`Stay inquiry - ${villaConfig.label}`)}` +
+      `&body=${encodeURIComponent(lines.join("\n"))}`;
   };
 
   const guestSummaryLabel = () => {
@@ -426,7 +375,7 @@ const RequestPage = () => {
                   }
                 `}
               >
-                {submitting ? "Redirecting to Payment…" : "Reserve Your Stay"}
+                Send Inquiry by Email
               </motion.button>
             </div>
           </div>
