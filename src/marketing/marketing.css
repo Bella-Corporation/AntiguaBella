@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap");
+
+:root { --bg: #0a0a0a; --card: #121212; --fg: #eeebe7; --muted: #bab4ab; --gold: #c9a34b; --line: #262626; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.7; }
+img { max-width: 100%; display: block; }
+a { color: var(--gold); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: 0 0 1rem; }
+h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 0 0 1rem; }
+h3 { font-size: 1.2rem; margin: 0 0 .5rem; color: var(--gold); }
+
+.mk-preview { margin: 0; padding: .45rem 1rem; text-align: center; font-size: .78rem; background: var(--gold); color: #0a0a0a; font-weight: 600; }
+.mk-header, .mk-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .9rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+.mk-footer { border-bottom: 0; border-top: 1px solid var(--line); padding-block: 1.75rem; font-size: .85rem; }
+.mk-brand { font-family: "Playfair Display", Georgia, serif; font-size: 1.35rem; color: var(--fg); text-decoration: none; }
+.mk-brand span { color: var(--gold); }
+.mk nav { display: flex; gap: 1.25rem; }
+.mk nav a, .mk-footer > a:not(.mk-brand) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.mk nav a { text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; color: var(--muted); }
+
+.mk-hero { position: relative; min-height: min(82vh, 760px); display: flex; align-items: flex-end; overflow: hidden; }
+.mk-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
+.mk-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 20%, rgba(0,0,0,.82) 100%); }
+.mk-hero-text { position: relative; z-index: 1; padding: 2rem clamp(1rem, 5vw, 4rem) 3rem; max-width: 52rem; }
+.mk-hero-text p { max-width: 34rem; margin: 0 0 1.5rem; }
+.mk-hero-text em { color: var(--gold); font-weight: 400; }
+
+.mk-section { padding: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 5vw, 3rem); }
+.mk-narrow { max-width: 50rem; margin-inline: auto; }
+.mk-narrow p { color: var(--muted); }
+.mk-intro { padding-bottom: 1.5rem; }
+.mk-intro h2 { font-size: 1.25rem; margin: 1.75rem 0 .25rem; }
+.mk-alt { background: var(--card); }
+.mk-alt.mk-narrow { max-width: none; padding-inline: max(1rem, calc((100% - 44rem) / 2)); }
+.mk-wrap { max-width: 68rem; margin-inline: auto; }
+.mk-cols { display: grid; gap: 2rem; }
+.mk-list ul, .mk-card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.mk-list li, .mk-card li { margin-bottom: .4rem; }
+.mk-note { color: var(--fg); border-left: 2px solid var(--gold); padding-left: .9rem; margin-top: 2rem; }
+
+.mk-cards { display: grid; gap: 1.5rem; max-width: 78rem; margin-inline: auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+.mk-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid rgba(201,163,75,.25); border-radius: 1rem; overflow: hidden; }
+.mk-card picture img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 62%; }
+.mk-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem; }
+.mk-card-body > p { color: var(--muted); }
+.mk-card-body > p.mk-pool { color: var(--fg); }
+.mk-card-body > :last-child { margin-top: auto; }
+
+.mk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .75rem 1.75rem; background: var(--gold); color: #0a0a0a; text-decoration: none; text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; font-weight: 600; text-align: center; }
+.mk-card-body > p.mk-held { margin: auto 0 0; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px dashed #6d6860; font-size: .85rem; padding: .5rem; }
+.mk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (min-width: 760px) { .mk-cols { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+@media (min-width: 960px) { .mk-cards { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

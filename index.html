@@ -1,14 +1,18 @@
 ﻿<!doctype html>
 <html lang="en">
   <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RXNTW4L1WJ"></script>
+<!-- Google Analytics loads on the live domain only, so previews are not counted. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RXNTW4L1WJ');
+  if (/^(www\.)?antiguabella\.com$/.test(window.location.hostname)) {
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-RXNTW4L1WJ';
+    document.head.appendChild(tag);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-RXNTW4L1WJ');
+  }
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,18 +22,18 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>AntiguaBella — The Caribbean, Curated</title>
-    <meta name="description" content="Discover Antigua's finest private villas, curated island experiences, and private charter services. Inquiry-led — every arrangement fulfilled personally." />
+    <title>AntiguaBella &amp; AntiguaSoleil — Two villas in Antigua</title>
+    <meta name="description" content="Two neighboring vacation villas in Jennings New Extension, just outside Jolly Harbour, Antigua." />
     <meta name="author" content="AntiguaBella" />
 
     <meta property="og:site_name" content="AntiguaBella" />
-    <meta property="og:title" content="AntiguaBella — The Caribbean, Curated" />
-    <meta property="og:description" content="Discover Antigua's finest private villas, curated island experiences, and private charter services. Inquiry-led — every arrangement fulfilled personally." />
+    <meta property="og:title" content="AntiguaBella &amp; AntiguaSoleil — Two villas in Antigua" />
+    <meta property="og:description" content="Two neighboring vacation villas in Jennings New Extension, just outside Jolly Harbour, Antigua." />
     <meta property="og:type" content="website" />
 
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="AntiguaBella — The Caribbean, Curated" />
-    <meta name="twitter:description" content="Discover Antigua's finest private villas, curated island experiences, and private charter services. Inquiry-led — every arrangement fulfilled personally." />
+    <meta name="twitter:title" content="AntiguaBella &amp; AntiguaSoleil — Two villas in Antigua" />
+    <meta name="twitter:description" content="Two neighboring vacation villas in Jennings New Extension, just outside Jolly Harbour, Antigua." />
   </head>
 
   <body>
