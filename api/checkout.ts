@@ -16,6 +16,11 @@ interface CheckoutBody {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  // Direct booking is switched off. Nothing below runs unless it is explicitly enabled.
+  if (process.env.DIRECT_BOOKING_ENABLED !== "true") {
+    return res.status(410).json({ error: "Direct booking is not available" });
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }

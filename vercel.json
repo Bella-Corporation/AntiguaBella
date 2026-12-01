@@ -13,7 +13,152 @@
       "includeFiles": "node_modules/resend/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/stays",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/stays/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/request",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/request/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/book",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/book/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/payment",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/payment/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/bag",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/bag/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/auth",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/reset-password/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/account",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/account/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/support",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/support/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/sitemap/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/experiences",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/experiences/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/charters",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/charters/:path*",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/concierge",
+      "destination": "/villas",
+      "permanent": false
+    },
+    {
+      "source": "/concierge/:path*",
+      "destination": "/villas",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -1,7 +1,6 @@
 ﻿import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 interface InquiryPayload {
   name: string;
@@ -78,6 +77,11 @@ function buildHtml(d: InquiryPayload): string {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  // Direct booking is switched off. Nothing below runs unless it is explicitly enabled.
+  if (process.env.DIRECT_BOOKING_ENABLED !== "true") {
+    return res.status(410).json({ error: "Direct booking is not available" });
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -95,6 +99,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const subject = payload.listing_name
       ? `New Inquiry — ${payload.listing_name} (${typeLabel(payload.listing_type)})`
       : "New Inquiry — AntiguaBella";
