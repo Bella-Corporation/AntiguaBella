@@ -21,7 +21,6 @@ import Support from "./pages/Support";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Sitemap from "./pages/Sitemap";
-import Blog from "./pages/Blog";
 import Account from "./pages/Account";
 import AccountSettings from "./pages/AccountSettings";
 import AccountAppointments from "./pages/AccountAppointments";
@@ -63,7 +62,7 @@ const App = () => (
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/sitemap" element={<Sitemap />} />
-                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog" element={<Navigate replace to="/" />} />
 
                 {/* Backward compatibility for legacy links */}
                 <Route path="/book" element={<Book />} />

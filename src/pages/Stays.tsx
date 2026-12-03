@@ -24,7 +24,7 @@ import { antiguaSoleilGallery } from "@/data/antiguasoleilMedia";
 const highlights = [
   {
     title: "Two Neighboring Villas",
-    body: "Each can be booked on its own. Together they offer six bedrooms and four bathrooms.",
+    body: "Each can be rented on its own. Together they offer six bedrooms and four bathrooms.",
   },
   {
     title: "Single-Story Living",

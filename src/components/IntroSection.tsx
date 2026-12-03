@@ -18,7 +18,7 @@ const IntroSection = () => {
               <p className="luxury-body text-muted-foreground mb-5">
                 AntiguaBella and AntiguaSoleil are neighboring vacation villas
                 in Jennings New Extension, just outside Jolly Harbour (not
-                within it), Antigua and Barbuda. Each can be booked on its own.
+                within it), Antigua and Barbuda. Each can be rented on its own.
                 Together they offer six bedrooms and four bathrooms.
               </p>
               <p className="luxury-body text-muted-foreground/60 mb-5 text-[14px] leading-[1.8]">

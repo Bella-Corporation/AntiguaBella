@@ -16,7 +16,6 @@ const Sitemap = () => {
     { path: "/stays", label: t("nav_stays") },
     { path: "/request", label: t("common_request") },
     { path: "/support", label: t("common_contact_support") },
-    { path: "/blog", label: t("common_blog") },
     { path: "/privacy", label: t("common_privacy_policy") },
     { path: "/terms", label: t("common_terms_of_service") },
   ];

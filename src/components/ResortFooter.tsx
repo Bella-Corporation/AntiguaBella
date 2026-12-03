@@ -43,7 +43,7 @@ const ResortFooter = () => {
             <p className="luxury-heading text-sm">
               Antigua<span className="gold-text">Bella</span>
             </p>
-            <span className="text-muted-foreground/30 text-[11px]">© 2021</span>
+            <span className="text-muted-foreground/30 text-[11px]">© {new Date().getFullYear()}</span>
             <a href="mailto:concierge@antiguabella.com" className="text-muted-foreground/40 hover:text-primary text-[10px] uppercase tracking-[0.2em] transition-colors duration-300">
               {t("common_contact_support")}
             </a>
