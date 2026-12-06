@@ -1,5 +1,5 @@
-﻿import useScrollReveal from "@/hooks/useScrollReveal";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import useScrollReveal from "@/hooks/useScrollReveal";
+import { usePageMetaFor } from "@/hooks/usePageMeta";
 import HeroSection from "@/components/HeroSection";
 import IntroSection from "@/components/IntroSection";
 import StaysSection from "@/components/StaysSection";
@@ -14,12 +14,7 @@ import ResortFooter from "@/components/ResortFooter";
 
 const Index = () => {
   useScrollReveal();
-  usePageMeta({
-    title: "AntiguaBella & AntiguaSoleil — Two villas in Antigua",
-    description:
-      "Two neighboring vacation villas in Jennings New Extension, just outside Jolly Harbour, Antigua.",
-    canonicalPath: "/",
-  });
+  usePageMetaFor("/");
 
   return (
     <div className="min-h-screen bg-background">

@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format, differenceInDays } from "date-fns";
 import { Check } from "lucide-react";
@@ -28,9 +28,9 @@ interface VillaConfig {
 }
 
 const VILLAS: VillaConfig[] = [
-  { id: "AntiguaSoleil", label: "AntiguaSoleil", sublabel: "Garden Retreat", beds: 3, maxGuests: 8  },
-  { id: "AntiguaBella",  label: "AntiguaBella",  sublabel: "Pool terrace",   beds: 3, maxGuests: 8  },
-  { id: "BothVillas",    label: "Both Villas",   sublabel: "Full Estate",    beds: 6, maxGuests: 16 },
+  { id: "AntiguaSoleil", label: "AntiguaSoleil", sublabel: "Garden Retreat", beds: 3, maxGuests: 7  },
+  { id: "AntiguaBella",  label: "AntiguaBella",  sublabel: "Pool terrace",   beds: 3, maxGuests: 7  },
+  { id: "BothVillas",    label: "Both Villas",   sublabel: "Full Estate",    beds: 6, maxGuests: 14 },
 ];
 
 function VillaCardImage({ id }: { id: VillaId }) {
@@ -84,7 +84,7 @@ const RequestPage = () => {
     title: "Inquire About Availability — AntiguaBella",
     description:
       "Send an availability inquiry for AntiguaBella, AntiguaSoleil, or both villas. Inquiries are answered personally; nothing is booked or charged online.",
-    canonicalPath: "/request",
+    noindex: true,
   });
 
   const requestContext = useMemo(
@@ -286,7 +286,7 @@ const RequestPage = () => {
           </div>
 
           <p className="mb-6 text-center text-[12px] font-sans leading-relaxed text-muted-foreground">
-            Villa maximum: 8 guests per villa, excluding infants (16 for both, no more than 8 in either).
+            Villa maximum: 7 guests per villa, excluding infants (14 for both, no more than 7 in either).
             Airbnb booking limits currently differ and may be lower.{" "}
             {selectedVilla === "BothVillas"
               ? "When you rent both villas, the pool is private to your party."

@@ -1,0 +1,53 @@
+# SEO-002-A: build and test every push and pull request.
+# Read-only: no secrets, no deploys, cannot write to the repository.
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Pre-existing errors on main (18 tsc in src/, 6 no-explicit-any in api/) — make blocking again once fixed.
+      - name: Type-check
+        run: npx tsc -p tsconfig.app.json --noEmit
+        continue-on-error: true
+
+      # Pre-existing errors on main (18 tsc in src/, 6 no-explicit-any in api/) — make blocking again once fixed.
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Unit tests
+        run: npm test
+
+      - name: SEO regression tests
+        run: npm run test:seo
+
+      # vite build + pre-render + SEO checker on the real build output
+      - name: Production build
+        run: npm run build
+
+      - name: Dependency audit (report only)
+        run: npm audit --omit=dev --audit-level=high || true

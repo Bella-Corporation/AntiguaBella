@@ -11,6 +11,7 @@ const NotFound = () => {
     title: "Page Not Found — AntiguaBella",
     description:
       "The page you're looking for doesn't exist. Return to AntiguaBella to browse the villas.",
+    noindex: true,
   });
 
   useEffect(() => {
