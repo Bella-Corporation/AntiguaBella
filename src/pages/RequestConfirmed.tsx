@@ -50,8 +50,9 @@ const RequestConfirmed = () => {
 
   usePageMeta({
     title: "Request Received — AntiguaBella",
-    description: "Your request has been received. A member of the AntiguaBella team will follow up.",
-    canonicalPath: "/request/confirmed",
+    description:
+      "Your request has been received. A member of the AntiguaBella team will follow up.",
+    noindex: true,
   });
 
   // Guard: redirect to /request if there is nothing to show.

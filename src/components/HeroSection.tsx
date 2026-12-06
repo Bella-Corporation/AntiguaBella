@@ -1,3 +1,4 @@
+import { getPage } from "@/seo/site-data.mjs";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -29,6 +30,8 @@ const menuItemMotion = (index: number, reduceMotion: boolean | null) => {
     },
   };
 };
+
+const HOME_H1 = getPage("/")?.h1 ?? "AntiguaBella & AntiguaSoleil";
 
 const HeroSection = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -176,6 +179,7 @@ const HeroSection = () => {
 
   return (
     <section ref={sectionRef} className="hero-stage relative w-full overflow-hidden">
+      <h1 className="sr-only">{HOME_H1}</h1>
       {/* Still shows immediately. The video covers it only after playback has started. */}
       <div className="absolute inset-0">
         <img

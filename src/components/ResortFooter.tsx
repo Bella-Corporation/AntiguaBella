@@ -63,6 +63,21 @@ const ResortFooter = () => {
             </span>
           </div>
 
+          <nav aria-label="Guides" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {[
+              ["/stays/both-villas", "Both villas"],
+              ["/group-stays", "Group stays"],
+              ["/weddings", "Weddings"],
+              ["/area-guide", "Area guide"],
+              ["/getting-here", "Getting here"],
+              ["/faq", "FAQ"],
+            ].map(([to, label]) => (
+              <Link key={to} to={to} className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground/50 hover:text-primary/60 transition-colors duration-300">
+                {label}
+              </Link>
+            ))}
+          </nav>
+
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link to="/privacy" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground/30 hover:text-primary/40 transition-colors duration-300">
               {t("common_privacy_policy")}

@@ -1,16 +1,12 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { usePageMetaFor } from "@/hooks/usePageMeta";
 import ResortFooter from "@/components/ResortFooter";
 
 const Terms = () => {
   const { t } = useLanguage();
-  usePageMeta({
-    title: "Terms of Service — AntiguaBella",
-    description:
-      "The terms and conditions governing use of AntiguaBella's website and inquiry-led arrangement services.",
-  });
+  usePageMetaFor("/terms");
 
   return <div className="min-h-screen bg-background text-foreground">
     <header className="site-bar">

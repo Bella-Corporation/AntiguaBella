@@ -28,6 +28,7 @@ import AccountJourney from "./pages/AccountJourney";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
+import SeoContentPage from "./pages/SeoContentPage";
 import { AuthProvider } from "./contexts/AuthContext";
 import { CurrencyProvider } from "./contexts/CurrencyContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
@@ -47,6 +48,14 @@ const App = () => (
                 {/* v0.0.1 core routes */}
                 <Route path="/" element={<Index />} />
                 <Route path="/stays" element={<Stays />} />
+                {/* SEO-002 informational pages, rendered from src/seo/site-data.mjs.
+                    /stays/both-villas must stay above /stays/:villaId. */}
+                <Route path="/stays/both-villas" element={<SeoContentPage />} />
+                <Route path="/group-stays" element={<SeoContentPage />} />
+                <Route path="/weddings" element={<SeoContentPage />} />
+                <Route path="/area-guide" element={<SeoContentPage />} />
+                <Route path="/getting-here" element={<SeoContentPage />} />
+                <Route path="/faq" element={<SeoContentPage />} />
                 <Route path="/stays/:villaId" element={<VillaDetail />} />
                 {/* MVP v0.0.1 — villa rentals only; re-enable when experiences/charters/concierge launch */}
                 {/* <Route path="/experiences" element={<Experiences />} /> */}

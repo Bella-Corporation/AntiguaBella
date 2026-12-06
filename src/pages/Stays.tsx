@@ -1,9 +1,10 @@
-﻿import { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import useScrollReveal from "@/hooks/useScrollReveal";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { usePageMetaFor } from "@/hooks/usePageMeta";
+import { getPage } from "@/seo/site-data.mjs";
 import { useListings } from "@/hooks/useListings";
 import { useLanguage } from "@/contexts/LanguageContext";
 import ResortFooter from "@/components/ResortFooter";
@@ -47,12 +48,7 @@ const fadeUp = {
 
 const Stays = () => {
   useScrollReveal();
-  usePageMeta({
-    title: "Private Stays — AntiguaBella",
-    description:
-      "AntiguaBella and AntiguaSoleil: two neighboring three-bedroom villas just outside Jolly Harbour, Antigua.",
-    canonicalPath: "/stays",
-  });
+  usePageMetaFor("/stays");
   const { villas } = useListings();
   const { t } = useLanguage();
   const [guestsFilter, setGuestsFilter] = useState("any");
@@ -82,6 +78,7 @@ const Stays = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <h1 className="sr-only">{getPage("/stays")?.h1 ?? "The villas"}</h1>
       {/* Hero */}
       <section className="relative h-[clamp(22rem,62svh,34rem)] overflow-hidden md:h-[80vh]">
         <img
@@ -203,11 +200,11 @@ const Stays = () => {
               <option value="2">{t("common_guest_count", { count: 2 })}</option>
               <option value="4">{t("common_guest_count", { count: 4 })}</option>
               <option value="6">{t("common_guest_count", { count: 6 })}</option>
-              <option value="8">8+ {t("common_guest_plural")}</option>
+              <option value="7">{t("common_guest_count", { count: 7 })}</option>
             </select>
           </div>
           <p className="luxury-body mb-8 text-[13px] text-muted-foreground">
-            Guest numbers are villa maximums, excluding infants: 8 per villa, or 16 for both with no more than 8 in either. Airbnb booking limits currently differ and may be lower. The pool is shared when the villas are rented separately and private to your party when you rent both.
+            Guest numbers are villa maximums, excluding infants: 7 per villa, or 14 for both with no more than 7 in either. The pool is shared when the villas are rented separately and private to your party when you rent both.
           </p>
           <div className="space-y-12 md:space-y-24 lg:space-y-32">
             {filteredVillas.length === 0 ? (

@@ -1,10 +1,11 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 
 import useScrollReveal from "@/hooks/useScrollReveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPage } from "@/seo/site-data.mjs";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getVillaByRouteParam } from "@/lib/listings";
 import {
@@ -51,14 +52,13 @@ const VillaDetail = () => {
     return getVillaByRouteParam(villaId) ?? null;
   }, [villaId]);
 
+  const registered = villa ? getPage(`/stays/${villa.slug}`) : undefined;
   usePageMeta({
-    title: villa
-      ? `${villa.title} — Private Villa · AntiguaBella`
-      : "Villa Not Found — AntiguaBella",
-    description: villa
-      ? (villa.shortDescription ?? villa.subtitle ?? "A vacation villa near Jolly Harbour, Antigua.")
-      : "This villa is not available. Browse the AntiguaBella and AntiguaSoleil villas.",
-    canonicalPath: villa ? `/stays/${villa.slug}` : undefined,
+    title: registered?.title ?? "Villa Not Found — AntiguaBella",
+    description:
+      registered?.description ?? "This villa is not available. Browse the AntiguaBella and AntiguaSoleil villas.",
+    canonicalPath: registered?.path,
+    noindex: !registered,
   });
 
   if (!villa) {

@@ -36,7 +36,7 @@ const StaysSection = () => {
       title: "Soleil + Bella",
       href: "/request?villa=BothVillas",
       photo: panoBoth,
-      meta: ["6 Bedrooms", "Max 16 guests"],
+      meta: ["6 Bedrooms", "Max 14 guests"],
       tagline: "Both villas, with the pool private to your party.",
       action: t("common_request"),
       imagePosition: "center 52%",
@@ -78,7 +78,7 @@ const StaysSection = () => {
 
       <div className="mx-auto max-w-7xl">
         <p className="luxury-body mx-auto mt-6 max-w-2xl text-center text-[13px] text-muted-foreground">
-          Guest numbers are villa maximums, excluding infants: 8 per villa, or 16 for both with no more than 8 in either. Airbnb booking limits currently differ and may be lower. The pool is shared when the villas are rented separately and private to your party when you rent both.
+          Guest numbers are villa maximums, excluding infants: 7 per villa, or 14 for both with no more than 7 in either. The pool is shared when the villas are rented separately and private to your party when you rent both.
         </p>
         <div data-reveal="fade" data-reveal-delay="750" className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row lg:mt-14">
           <Link to="/stays" className="luxury-btn-outline text-center">

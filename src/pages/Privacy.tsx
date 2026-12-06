@@ -1,16 +1,12 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { usePageMetaFor } from "@/hooks/usePageMeta";
 import ResortFooter from "@/components/ResortFooter";
 
 const Privacy = () => {
   const { t } = useLanguage();
-  usePageMeta({
-    title: "Privacy Policy — AntiguaBella",
-    description:
-      "How AntiguaBella collects, uses, and protects your personal information and inquiry data.",
-  });
+  usePageMetaFor("/privacy");
 
   return <div className="min-h-screen bg-background text-foreground">
     <header className="site-bar">

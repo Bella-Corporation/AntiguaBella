@@ -1,25 +1,18 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { usePageMetaFor } from "@/hooks/usePageMeta";
 import ResortFooter from "@/components/ResortFooter";
+import { PAGES } from "@/seo/site-data.mjs";
 
 const Sitemap = () => {
   const { t } = useLanguage();
-  usePageMeta({
-    title: "Site Map — AntiguaBella",
-    description:
-      "An index of AntiguaBella website pages.",
-  });
+  usePageMetaFor("/sitemap");
+  // Every indexable page, from the same registry as sitemap.xml, plus the inquiry form.
   const routes = [
-    { path: "/", label: t("common_home") },
-    { path: "/stays", label: t("nav_stays") },
+    ...PAGES.filter((p) => p.path !== "/sitemap").map((p) => ({ path: p.path, label: p.breadcrumb ?? p.h1 })),
     { path: "/request", label: t("common_request") },
-    { path: "/support", label: t("common_contact_support") },
-    { path: "/privacy", label: t("common_privacy_policy") },
-    { path: "/terms", label: t("common_terms_of_service") },
   ];
-
   return <div className="min-h-screen bg-background text-foreground">
     <header className="site-bar">
       <div className="site-bar-inner">

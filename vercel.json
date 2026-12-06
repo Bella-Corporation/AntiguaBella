@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "functions": {
     "api/checkout.ts": {
       "includeFiles": "node_modules/stripe/**,node_modules/@supabase/supabase-js/**"
@@ -13,7 +15,100 @@
       "includeFiles": "node_modules/resend/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/payment",
+      "destination": "/request",
+      "permanent": true
+    },
+    {
+      "source": "/villas",
+      "destination": "/stays",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/request",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/request/confirmed",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/bag",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/account/settings",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/account/appointments",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/account/journey",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/auth",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/_app.html"
+    },
+    {
+      "source": "/stays/AntiguaBella",
+      "destination": "/stays/antiguabella/index.html"
+    },
+    {
+      "source": "/stays/AntiguaSoleil",
+      "destination": "/stays/antiguasoleil/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
+      ]
+    }
   ]
 }
