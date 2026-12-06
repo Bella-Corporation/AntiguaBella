@@ -79,7 +79,7 @@ const SeoContentPage = () => {
           />
         )}
 
-        {page.sections.map((section, i) => (
+        {page.sections?.map((section, i) => (
           <section key={section.heading ?? i} className="mb-10">
             {section.heading && (
               <h2 className="luxury-heading text-xl md:text-2xl text-foreground mb-4">{section.heading}</h2>

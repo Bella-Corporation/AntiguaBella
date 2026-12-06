@@ -29,7 +29,7 @@ export interface SeoPage {
   ogImage?: string;
   ogImageAlt?: string;
   schema?: string[];
-  sections: SeoSection[];
+  sections?: SeoSection[];
   faq?: SeoFaq[];
   links: SeoLink[];
   linksFromAllPages?: boolean;
