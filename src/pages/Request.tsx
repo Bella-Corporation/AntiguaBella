@@ -161,6 +161,8 @@ const RequestPage = () => {
       "",
       "Name:",
     ];
+    // SEO-003: record a GA4 lead when the inquiry is handed to the visitor's email app.
+    window.gtag?.("event", "generate_lead", { form: "inquiry" });
     window.location.href =
       `mailto:concierge@antiguabella.com?subject=${encodeURIComponent(`Stay inquiry - ${villaConfig.label}`)}` +
       `&body=${encodeURIComponent(lines.join("\n"))}`;
